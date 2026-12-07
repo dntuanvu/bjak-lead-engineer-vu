@@ -41,7 +41,7 @@ class Bm25IndexTest {
     }
 
     @Test
-    void bothSidesOfTheGraduationConflictAreRetrieved() {
+    void bothSidesOfTheGraduationDateAmbiguityAreRetrieved() {
         List<String> ids = index.search("When did he graduate from his bachelor and start his first job?", 6)
                 .stream().map(h -> h.record().id()).toList();
         assertThat(ids).contains("cv-edu-hcmus", "cv-exp-capgemini");

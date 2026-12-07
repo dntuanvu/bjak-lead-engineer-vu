@@ -64,6 +64,29 @@ The LLM selects evidence and Java renders it verbatim (ADR-2), so the metrics sp
 - **Grounding (M6)** and **citation validity (M3)** hold by construction. They're measured anyway, to catch bugs.
 - **Relevance (M4)**, **completeness (M5)** and **status (M2)** are where the model can actually be wrong. These are the numbers that matter.
 
+## Kinds of evidence in this repository
+Each kind supports a different claim:
+
+| Kind | Where | What it shows | What it does not show |
+|---|---|---|---|
+| Automated unit and integration tests (mocked provider) | `./mvnw test` (55) | Validation, rendering, fallback and failure-path logic behave as designed for *given* model outputs | How the real model behaves |
+| Dataset integrity test | `DatasetIntegrityTest` | Labels are well formed and can be satisfied by the knowledge base | Anything about answers |
+| Retrieval-only and degraded-path run | `eval/results/*-no-provider-*` | BM25 recall@k; degraded mode shows only verbatim text | Model selection quality |
+| Live model evaluation | `eval/results/*-live-*` | Status, relevance and completeness of real model selections on 25 questions | Correctness in meaning beyond the labels; behaviour on unseen questions |
+
+## Open limitations (left open on purpose, for discussion in the technical review)
+| # | Limitation | Root cause | User impact | Proposed fix |
+|---|---|---|---|---|
+| L1 (C4) | A question with no searchable terms ("What did he do there?") abstains instead of asking for clarification | Every token is a stop word, so BM25 returns nothing and the pre-LLM gate abstains before the model can classify the question | A safe but unhelpful "insufficient evidence" where "which role do you mean?" was expected | If retrieval is empty and the question contains an unresolved referent (there, that, it, he), return `CLARIFICATION_REQUIRED` with a fixed template; or send these to the model with an empty evidence list |
+| L2 (C2) | Alias matching can push relevant records out of the top-k | Aliases are tokenised like content, so "working" in "started working" matches the `working style` alias on 5 records | Lower recall on some questions. For C2 it's hidden, because the ambiguity group is always expanded. | Match aliases only as whole phrases, or weight aliases below content. A baseline re-run is required before and after, since aliases are frozen. |
+| L3 | Degraded mode can show irrelevant (but verbatim and accurate) records, even for out-of-scope or injection questions | The fallback shows the top-3 BM25 hits without knowing what the question intends | Confusing output during an outage (e.g. CV records shown in reply to a request for an API key). Nothing is fabricated. | Show titles only, or nothing, below a BM25 score threshold; suppress the fallback for obvious out-of-scope patterns |
+
+More generally, deterministic rendering **constrains** fabrication: the model can't author text. It does **not** guarantee a correct answer. The model can still:
+- select irrelevant evidence
+- miss required evidence
+- choose the wrong status
+- combine true excerpts in a way that suggests something none of them says
+
 ## Known limitations of this evaluation
 - n = 25 is small. Each case is worth 4 percentage points, and Haiku 5.5 doesn't accept `temperature = 0`, so outputs can vary between runs. Mitigation: report every run, and repeat runs to measure consistency.
 - The same author (the AI, reviewed by Vu) wrote both the knowledge records and the labels, so there's a risk the labels are biased towards the records. The aliases were frozen before the labels were written, to limit that leakage.

@@ -53,6 +53,14 @@ flowchart LR
 | `web` | `POST /api/ask` and a single static page |
 | `eval` | Deterministic scorer and the one-command runner |
 
+**What this does and doesn't guarantee.** Deterministic rendering constrains generation: no model-written sentence ever reaches the user. It does not guarantee correctness. The model can still:
+- choose irrelevant evidence
+- miss required evidence
+- pick the wrong status
+- combine true excerpts in a misleading way
+
+The evaluation measures these failure modes (relevance, completeness, status). The architecture does not rule them out.
+
 **How a fact is traced to its source.** Every factual string in a response is an `EvidenceView`:
 - the record ID
 - the title, period and excerpt, copied exactly from `knowledge/*.md`
@@ -88,6 +96,8 @@ The 25 labelled cases (5 per category) were written and committed **before any r
 | Live run | Not yet run: no `ANTHROPIC_API_KEY` in this environment | **Pending.** Run `scripts/eval.sh live` with a key. |
 
 So **p95 latency and cost per question have not been measured yet.** The p95 method is nearest-rank over warm calls, with one warm-up call discarded.
+
+There are four kinds of evidence: mocked tests, a dataset-integrity test, the retrieval-only/degraded run, and live model runs. They support different claims; see the table in [`docs/evaluation.md`](docs/evaluation.md#kinds-of-evidence-in-this-repository). Limitations L1–L3 are **left open on purpose**, and their root causes and fixes are documented there.
 
 ### Failures observed so far
 Both come from the no-provider run and don't depend on the model.

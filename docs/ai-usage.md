@@ -45,9 +45,22 @@ Vu's review message says it was prepared with ChatGPT's assistance and is subjec
 - **Pre-push scan (AI):** no secrets or API keys found. **Finding:** the AI-written redaction test hard-coded part of Vu's phone number and his street name. It was replaced with pattern checks. These strings remain in earlier commits (`6bdbc4a`–`537cd08`), and the commit author e-mail is Vu's personal address. Both are flagged to Vu before the first push.
 - **Phase 1 approved by Vu.**
 
+## Phase 2 and 3 (AI work, Vu's decisions)
+- **Phase 2 (AI):** 25 labels, metrics M1–M11, and a dataset-integrity test. The test caught two of the AI's own label mistakes before commit: substring matching that made "CTO" match "Directors", and a required term that one of the accepted records doesn't contain.
+- **Vu:** approved the labels and pass bars. Refined E3 (`ANSWERED` only with explicit premise rejection) and D5 (no claim of non-employment). Committed in `58d2080`, before any run.
+- **Vu:** history policy. Author e-mail may stay; the phone digits and street name must be removed before the first push. A plan was written; it has not been executed.
+- **Phase 3 (AI):**
+  - the Anthropic `RestClient` client, with the request shape checked against the bundled Claude API reference
+  - the selector prompt, the pipeline, templates, the eval runner and the UI
+  - 55 tests, all with mocked providers
+- **Vu:** scope adjustment to prioritise a thin slice and honest evaluation. Applied by stopping feature work and documenting what was deferred (ADR-6).
+- **Blocker:** no `ANTHROPIC_API_KEY` was available, so there was no live evaluation and the model ID was not confirmed against the live API. The only committed run is the no-provider baseline, and it is labelled as not being a model evaluation.
+
 ## Timeline
 - 2026-12-07 15:21 SGT: "start phase 1" received, clock started (reading and setup excluded, per the brief).
 - 2026-12-07 ~15:27 SGT: Decisions 1 and 2 received.
 - 2026-12-07 15:28–15:31 SGT: Phase 0 and Phase 1 commits.
 - 2026-12-07 ~15:38 SGT: architecture review (items 1–11) received.
+- 15:54–~17:24 SGT: **pause.** No commits or file changes (checked against commit and file timestamps). Vu's review or away time; the split is unknown.
+- ~17:24–17:40 SGT: Phase 3 and the docs.
 - Time accounting: the clock runs continuously from 15:21. The gaps between AI reports and Vu's replies are Vu's review time. That counts as work, but its exact length isn't measurable from here. No pause has been declared.

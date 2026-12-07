@@ -52,6 +52,19 @@ Status key: **Accepted (Vu)** = decided or approved by Vu Dinh as technical DRI.
 - **Rejected:** Requiring exactly JDK 21. It's more reproducible, but a reviewer without JDK 21 couldn't run the project, and `--release 21` already removes the main compatibility risk.
 - **Residual risk:** Runtime behaviour can differ between JDKs (GC, default charset is already UTF-8 since 18). The reference result is the JDK 21 run.
 
+## ADR-6 — Thin slice: what was deliberately not built
+- **Status:** Accepted (Vu, scope adjustment, 2026-12-07).
+- **Decision:** Stop at a vertical slice that shows these pieces working end to end:
+  - retrieval
+  - real LLM integration
+  - evidence-constrained rendering
+  - safe abstention
+  - deterministic failure handling
+  - a reproducible evaluation
+- **Rejected:** hybrid retrieval and reranking, multiple providers, prose synthesis, memory, streaming, caching, circuit breakers, authentication, production observability, automated ingestion, CI, a polished UI.
+- **Evidence:** at 24 records, BM25 recall@8 is already 95.5%, so retrieval sophistication isn't the bottleneck. The risk the brief weights most heavily is fabrication, and that is handled by the architecture, not by more features.
+- **Known cost, observed:** the "no match → abstain without calling the model" gate turns a question with an unresolved referent (C4) into `INSUFFICIENT_EVIDENCE` instead of a clarification request. Accepted for now and documented as an extension.
+
 ## ADR-5 — Deterministic evaluation scoring
 - **Status:** Accepted (Vu, Decision 2).
 - **Decision:** Each case is scored on four things, without an LLM judge:

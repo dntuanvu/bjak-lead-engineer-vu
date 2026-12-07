@@ -56,11 +56,22 @@ Vu's review message says it was prepared with ChatGPT's assistance and is subjec
 - **Vu:** scope adjustment to prioritise a thin slice and honest evaluation. Applied by stopping feature work and documenting what was deferred (ADR-6).
 - **Blocker:** no `ANTHROPIC_API_KEY` was available, so there was no live evaluation and the model ID was not confirmed against the live API. The only committed run is the no-provider baseline, and it is labelled as not being a model evaluation.
 
+## Evaluation and submission preparation
+- **Vu:** feature freeze. L1–L3 left open on purpose. No paid API key for this exercise; the missing live evaluation is a disclosed limitation, not a blocker.
+- **AI:** offline evaluation without new runtime features:
+  - recorded per-case offline latency at microsecond resolution
+  - added a test-only oracle-selection check, kept out of runtime code and labelled as not being LLM evaluation
+  - re-ran the offline evaluation, keeping all earlier runs
+  - estimated cost from measured prompt sizes and documented pricing, labelled as an estimate
+- **AI:** full-history scan and a sanitisation dry run on a scratch clone. Not applied to the repository.
+- **Not done:** live verification of `claude-haiku-5-5`, and any live evaluation.
+
 ## Timeline
 - 2026-12-07 15:21 SGT: "start phase 1" received, clock started (reading and setup excluded, per the brief).
 - 2026-12-07 ~15:27 SGT: Decisions 1 and 2 received.
 - 2026-12-07 15:28–15:31 SGT: Phase 0 and Phase 1 commits.
 - 2026-12-07 ~15:38 SGT: architecture review (items 1–11) received.
 - 15:54–~17:24 SGT: **pause.** No commits or file changes (checked against commit and file timestamps). Vu's review or away time; the split is unknown.
-- ~17:24–17:35 SGT: Phase 3 and the docs.
+- ~17:24–17:41 SGT: Phase 3, the docs, the sanitisation dry run.
+- ~17:42–17:55 SGT: offline evaluation and final documentation.
 - Time accounting: the clock runs continuously from 15:21. The gaps between AI reports and Vu's replies are Vu's review time. That counts as work, but its exact length isn't measurable from here. No pause has been declared.

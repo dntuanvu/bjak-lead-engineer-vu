@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerAI</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; color: #1f2328; background: #fff; }
+  h1 { margin-bottom: 0; } .sub { color: #57606a; margin-top: 4px; }
+  form { display: flex; gap: 8px; margin: 16px 0 8px; } input { flex: 1; padding: 8px; font-size: 1rem; }
+  button { padding: 8px 14px; font-size: 1rem; cursor: pointer; }
+  .suggest button { margin: 2px 4px 2px 0; padding: 4px 8px; font-size: .85rem; }
+  .status { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: .85rem; background: #ddf4ff; }
+  .status.warn { background: #fff8c5; } .status.bad { background: #ffebe9; }
+  .card { border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; } .meta, .note { font-size: .85rem; color: #57606a; } .note { color: #9a6700; }
+  pre { white-space: pre-wrap; font-family: inherit; margin: 0; }
+</style>
+</head>
+<body>
+<h1>CareerAI</h1>
+<p class="sub">Ask about Vu Dinh's professional background. Answers are verbatim excerpts from approved sources, and every one shows its source.</p>
+<form id="f"><input id="q" maxlength="500" placeholder="e.g. What was Vu's role at DBS Bank?" required><button>Ask</button></form>
+<div class="suggest" id="suggest"></div>
+<div id="out"></div>
+<script>
+const suggestions = ["What is Vu's current role?", "What financial-services experience does Vu have?",
+  "How does Vu approach security?", "Does Vu hold an AWS certification?"];
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const sg = document.getElementById('suggest');
+suggestions.forEach(s => { const b = el('button', s); b.type = 'button'; b.onclick = () => { q.value = s; ask(); }; sg.appendChild(b); });
+document.getElementById('f').onsubmit = e => { e.preventDefault(); ask(); };
+
+function card(ev) {
+  const c = el('div', null, 'card');
+  c.appendChild(el('h3', ev.title + (ev.period ? ' (' + ev.period + ')' : '')));
+  c.appendChild(el('pre', ev.excerpt));
+  (ev.notes || []).forEach(n => c.appendChild(el('div', n, 'note')));
+  c.appendChild(el('div', 'Source: ' + ev.source + ' [' + ev.provenance + '] · ' + ev.id, 'meta'));
+  return c;
+}
+
+async function ask() {
+  const out = document.getElementById('out');
+  out.replaceChildren(el('p', 'Asking…'));
+  try {
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q.value }) });
+    const r = await res.json();
+    if (!res.ok) { out.replaceChildren(el('p', r.error || 'Request rejected', 'note')); return; }
+    const cls = r.status === 'ANSWERED' ? '' : (r.degraded ? 'bad' : 'warn');
+    out.replaceChildren(el('span', r.status + (r.degraded ? ' · degraded' : ''), 'status ' + cls), el('p', r.summary));
+    r.notices.forEach(n => out.appendChild(el('p', n, 'note')));
+    r.evidence.forEach(e => out.appendChild(card(e)));
+    if (r.relatedRecords.length) { out.appendChild(el('p', 'Related records that do not answer the question:', 'meta')); r.relatedRecords.forEach(e => out.appendChild(card(e))); }
+    if (r.clarificationOptions.length) { const ul = el('ul'); r.clarificationOptions.forEach(o => ul.appendChild(el('li', o.title + (o.period ? ' (' + o.period + ')' : '')))); out.appendChild(ul); }
+  } catch (err) { out.replaceChildren(el('p', 'Could not reach the server.', 'note')); }
+}
+</script>
+</body>
+</html>

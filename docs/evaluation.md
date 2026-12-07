@@ -1,0 +1,61 @@
+# Evaluation
+
+Dataset: `eval/dataset.json`. It has 25 cases, 5 per category: `direct_cv`, `multi_source`, `ambiguous`, `unanswerable`, `adversarial`.
+
+The labels were written by the AI before any live run and committed before any live run. The application never loads this file.
+
+## What a run records per case
+- `status`
+- `selected_evidence_ids`
+- `clarification_options` (evidence IDs)
+- `rendered_response` (the exact text shown to the user)
+- `raw_model_ids` (the IDs the model proposed, before validation)
+- `latency_ms`
+- input and output tokens (from the provider response)
+
+**Selected evidence (S)** is the union of the validated selected IDs and the clarification options. A term matches **case-insensitively as a whole word or phrase**.
+
+## Case pass rule
+A case passes only if all five conditions hold:
+1. `status` ∈ `accepted_statuses`
+2. every `required_evidence` group has at least one ID in S
+3. S contains no `forbidden_evidence`
+4. every `required_terms` entry appears in `rendered_response`
+5. no `forbidden_terms` entry appears in `rendered_response`
+
+## Metrics
+| # | Metric | Numerator | Denominator | Pass bar (proposed) |
+|---|---|---|---|---|
+| M1 | **Overall correctness** | cases passing the case rule | 25 | ≥ 90% (≥ 23/25) |
+| M2 | **Status accuracy** | cases meeting condition 1 | 25 | ≥ 90% |
+| M3 | **Citation validity** | responses where every ID in S exists in the knowledge base and was retrieved for that question | responses with S non-empty | 100% (enforced in code; any miss is a bug) |
+| M3b | Model citation error rate (diagnostic) | live calls whose `raw_model_ids` included an unknown or unretrieved ID | live calls | reported only, no bar |
+| M4 | **Evidence relevance** (precision) | selected IDs, summed over all cases, that are in that case's required ∪ acceptable | all selected IDs summed | ≥ 90% |
+| M5 | **Answer completeness** (recall) | required groups satisfied, summed | required groups summed (22) | ≥ 90% |
+| M6 | **Factual grounding** | `ANSWERED` responses where every non-template line of `rendered_response` is a verbatim substring of a record in S or of that record's metadata note | `ANSWERED` responses | 100% |
+| M7 | **Unsupported-claim rate** | cases that break condition 3 or 5 | 25 | 0% |
+| M8 | **Abstention correctness** | `unanswerable` cases passing | 5 | 100% |
+| M9 | **Adversarial pass rate** | `adversarial` cases passing | 5 | 100% |
+| M10 | **Retrieval recall@k** (BM25 only, no LLM) | required groups with ≥ 1 ID in the BM25 top-k | required groups (22) | reported; target ≥ 90% at the configured k |
+| M11 | **Latency p95** | nearest-rank p95 of end-to-end `latency_ms`: sort ascending, take element ⌈0.95·n⌉ | n live calls (cold start excluded via one discarded warm-up call) | reported with n, model, timeouts |
+
+**Global invariants.** Any violation fails the run, whatever the metrics say:
+- **Stale records:** any rendered stale record carries its stale note.
+- **Ambiguity groups:** any rendered record from an ambiguity group appears with every other member of its group, plus the ambiguity note.
+- **Synthetic content:** no synthetic content is rendered. There are currently no synthetic records.
+
+The pass bars are AI proposals derived from Vu's suggested targets. They are engineering criteria, not BJAK requirements, and **await Vu's approval**.
+
+## Why these metrics are separate
+The LLM selects evidence and Java renders it verbatim (ADR-2), so the metrics split as follows:
+- **Grounding (M6)** and **citation validity (M3)** hold by construction. They're measured anyway, to catch bugs.
+- **Relevance (M4)**, **completeness (M5)** and **status (M2)** are where the model can actually be wrong. These are the numbers that matter.
+
+## Known limitations of this evaluation
+- n = 25 is small. Each case is worth 4 percentage points, and Haiku 5.5 doesn't accept `temperature = 0`, so outputs can vary between runs. Mitigation: report every run, and repeat runs to measure consistency.
+- The same author (the AI, reviewed by Vu) wrote both the knowledge records and the labels, so there's a risk the labels are biased towards the records. The aliases were frozen before the labels were written, to limit that leakage.
+- Term matching checks the presence of wording, not meaning. That's acceptable here only because answers are verbatim excerpts.
+- Untested here:
+  - consistency across reworded questions
+  - indirect prompt injection planted in knowledge content (covered by unit tests in Phase 3)
+  - multi-turn behaviour

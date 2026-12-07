@@ -39,8 +39,11 @@ Vu's review message says it was prepared with ChatGPT's assistance and is subjec
   - AI action: a web search confirmed POEMS is a public Phillip Securities app brand, so it is kept. PlayTagg could not be confirmed, so it is generalised.
 - **2009 overlap and stale-paragraph handling approved.**
 - **Aliases frozen.** `edtech` and `team lead` removed at Vu's request. The AI applied the same "directly supported" rule and also removed `fintech`, `brokerage`, `startup` ×2, `legacy`, `hands-on`, `insurance` (Manulife) and `side project`. This is an AI judgement and is listed for Vu's review.
-- **Working-style statements:** Vu's message was cut off at "I confirm". **Not yet ingested**; the synthetic placeholder remains.
-- **Open issue raised by the AI:** the original names still appear in earlier commits (`1d21da9`), in the redaction log and in the regression test. The decision on that is Vu's.
+- **Working-style statements:** approved by Vu in a follow-up message and ingested as `knowledge/working-style.md`. Provenance: `candidate-statement`, meaning AI-assisted wording reviewed and approved by the candidate. They are principles, not verified achievements. The synthetic placeholder was deleted.
+- **Names in history:** Vu chose option (a). History is kept; the original names may remain in history, the redaction log and tests, but not in the runtime knowledge base or provider traffic.
+- **Alias freeze:** commit `468c6e6`. Vu accepted the extra removals because they lacked direct support in the approved text. Exception: the new working-style source carries only the aliases `working style, principles, approach`. These are taken from Vu's own description of the statements, were added before any eval question was written, and are frozen from now on.
+- **Pre-push scan (AI):** no secrets or API keys found. **Finding:** the AI-written redaction test hard-coded part of Vu's phone number and his street name. It was replaced with pattern checks. These strings remain in earlier commits (`6bdbc4a`–`537cd08`), and the commit author e-mail is Vu's personal address. Both are flagged to Vu before the first push.
+- **Phase 1 approved by Vu.**
 
 ## Timeline
 - 2026-12-07 15:21 SGT: "start phase 1" received, clock started (reading and setup excluded, per the brief).

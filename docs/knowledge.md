@@ -7,7 +7,9 @@ Only the Markdown files in `knowledge/`. Nothing is fetched at runtime and nothi
 |---|---|---|---|
 | `cv.md` | CV PDF dated 29 Jun 2026 (`Vu Resume Latest 29062026.pdf`, newest version by filename) | real | 17 |
 | `project-careerai.md` | This repository | real | 2 |
-| `working-style.synthetic.md` | AI-drafted placeholder | **synthetic** | 2 |
+| `working-style.md` | Five principles stated by Vu: AI-assisted wording, reviewed and approved by Vu on 2026-12-07. These are professional principles, **not verified achievements**. | candidate-statement | 5 |
+
+(The earlier synthetic placeholder was deleted when Vu approved these statements. The knowledge base no longer contains any synthetic records.)
 
 ## Collection, cleaning, structuring
 1. **Collect.** The CV PDF was read once, offline, by the AI assistant. There's no runtime PDF parsing, so no PDFBox dependency and no layout-dependent parsing bugs.
@@ -59,7 +61,9 @@ Decisions by Vu, 2026-12-07. Generalised text appears in `[square brackets]` in 
 | ePFR | Generalised (same rule) | `[tools, name generalised]`. The CV documents nothing beyond "tools". |
 | PlayTagg | Generalised. Vu's rule: keep only if publicly disclosed. | A web search found Six Capital's publicly marketed "Tagg" game but nothing confirming the name "PlayTagg". With that uncertainty, it's generalised to `[a product, name generalised]`. No detail from the web was added. |
 | POEMS | Kept (Vu's rule satisfied) | A public Phillip Securities trading-app brand with App Store listings. "POEMS mobile apps" exposes nothing confidential. |
-| Working-style notes | Synthetic placeholder | Awaiting confirmation of Vu's 5 statements (his message was cut off) |
+| Working-style notes | Replaced | Vu's 5 approved statements; the placeholder was deleted |
+
+Git history (Vu, option (a)): the original names may stay in this private repository's history, in this log and in tests. They must never reach the runtime knowledge base or the LLM provider.
 
 ## Conflicts, gaps and stale facts
 1. **2009 date overlap: unresolved temporal ambiguity, not a conflict.**

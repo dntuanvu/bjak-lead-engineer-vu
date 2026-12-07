@@ -38,7 +38,8 @@ public final class MarkdownKnowledgeLoader {
     private static final Set<String> RECORD_KEYS =
             Set.of("category", "period", "aliases", "stale", "stale_note", "conflict_group", "conflict_note",
                     "ambiguity_group", "ambiguity_note");
-    private static final Set<String> PROVENANCE = Set.of("real", "synthetic");
+    /** real = transcribed from a document; candidate-statement = principles stated and approved by the candidate; synthetic = invented. */
+    private static final Set<String> PROVENANCE = Set.of("real", "candidate-statement", "synthetic");
 
     public KnowledgeBase load(Path dir) {
         if (!Files.isDirectory(dir)) {

@@ -28,10 +28,12 @@ class MarkdownKnowledgeLoaderTest {
     @Test
     void contactDetailsAndGeneralisedNamesAreRedacted() {
         KnowledgeBase kb = loader.load(Path.of("knowledge"));
+        // Contact details are checked by pattern so the test itself does not contain personal identifiers.
         assertThat(kb.records()).allSatisfy(r -> assertThat(r.content() + " " + r.title() + " " + r.aliases())
-                .doesNotContain("@gmail.com")
-                .doesNotContain("9436")
-                .doesNotContain("Choa Chu Kang")
+                .doesNotContainPattern("[\\w.+-]+@[\\w-]+\\.[\\w.]+")      // e-mail
+                .doesNotContainPattern("\\+65[\\s-]?\\d{4}[\\s-]?\\d{4}")   // SG phone
+                .doesNotContainPattern("Singapore \\d{6}")                  // SG postal address
+                .doesNotContainPattern("#\\d{2}-\\d{2,3}")                  // unit number
                 .doesNotContain("AiR RMC")
                 .doesNotContain("AXA")
                 .doesNotContain("GEODIS")
@@ -53,11 +55,12 @@ class MarkdownKnowledgeLoaderTest {
     }
 
     @Test
-    void syntheticRecordsAreFlaggedAndLabelled() {
+    void workingStyleIsCandidateStatementNotSyntheticAndNoSyntheticRecordsRemain() {
         KnowledgeBase kb = loader.load(Path.of("knowledge"));
-        assertThat(kb.records()).filteredOn(KnowledgeRecord::synthetic)
-                .isNotEmpty()
-                .allSatisfy(r -> assertThat(r.content()).startsWith("SYNTHETIC"));
+        assertThat(kb.records()).noneMatch(KnowledgeRecord::synthetic);
+        assertThat(kb.records()).filteredOn(r -> r.category().equals("working-style"))
+                .hasSize(5)
+                .allSatisfy(r -> assertThat(r.source().provenance()).isEqualTo("candidate-statement"));
     }
 
     @Test

@@ -19,7 +19,7 @@ class CareerAiApplicationTest {
 
     @Test
     void contextLoadsKnowledgeAndIndex() {
-        assertThat(knowledgeBase.size()).isEqualTo(21);
+        assertThat(knowledgeBase.size()).isEqualTo(24);
         assertThat(bm25Index.search("DBS market data", 1)).isNotEmpty();
     }
 }

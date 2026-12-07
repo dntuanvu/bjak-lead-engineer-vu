@@ -5,7 +5,7 @@ source_file: Vu Resume Latest 29062026.pdf
 provenance: real
 synthetic: false
 last_updated: 2026-06-29
-redactions: home address, phone number and e-mail address removed
+redactions: home address, phone number and e-mail address removed; client and internal project names replaced by [bracketed generic descriptions], see docs/knowledge.md
 ---
 
 ## cv-summary | Professional summary
@@ -18,7 +18,7 @@ Senior Engineering & Technology Leader with 15+ years of experience leading ente
 category: career-narrative
 aliases: career path, career goal, journey, how did vu start, career history
 stale: true
-stale_note: Written as a forward-looking objective ("in order to be a Solution Architect") and only narrates the career up to the startup period; later roles (Engineering Manager, Senior Solution Architect) are not reflected.
+stale_note: Written as a forward-looking objective ("in order to be a Solution Architect") and only narrates the career up to the startup period; later roles (Engineering Manager, Senior Solution Architect) are not reflected. Historical objective only; must not be presented as current intentions.
 
 Started as a Software Engineer and IT specialist doing Cobol/Mainframe projects in Vietnam. Continued studying Master of Technology (Software Engineering) in NUS - Singapore. Continued working as an Analyst Programmer at Phillip Securities Pte Ltd for one and half years. After then, joined a young and challenging startup company to be a Full Stack Developer in order to be a Solution Architect who manages the key IT projects.
 
@@ -49,7 +49,7 @@ category: experience
 period: 2025-01..present
 aliases: current role, current job, current employer, now, present, today, architect, google cloud, gcp, enterprise architecture, ai adoption
 
-Pan-United Corporation, Singapore — Senior Solution Architect. Jan 2025 – Present. Partner with executive stakeholders to define enterprise architecture, digital transformation roadmap, and delivery strategy for Pan-United's AiR RMC platform. Lead cloud-native architecture on Google Cloud, ensuring scalable, secure, and resilient enterprise solutions. Drive architecture governance, solution assessments, and proof-of-concepts for strategic transformation initiatives. Provide delivery governance across cross-functional teams, managing planning, prioritisation, executive reporting, and implementation roadmaps. Advise senior leadership on AI adoption, cloud transformation, and enterprise architecture strategy.
+Pan-United Corporation, Singapore — Senior Solution Architect. Jan 2025 – Present. Partner with executive stakeholders to define enterprise architecture, digital transformation roadmap, and delivery strategy for Pan-United's [ready-mix concrete enterprise platform]. Lead cloud-native architecture on Google Cloud, ensuring scalable, secure, and resilient enterprise solutions. Drive architecture governance, solution assessments, and proof-of-concepts for strategic transformation initiatives. Provide delivery governance across cross-functional teams, managing planning, prioritisation, executive reporting, and implementation roadmaps. Advise senior leadership on AI adoption, cloud transformation, and enterprise architecture strategy.
 
 ## cv-exp-sistic | SISTIC — Engineering Manager
 category: experience
@@ -61,14 +61,14 @@ SISTIC, Singapore — Engineering Manager. March 2023 - Jan 2025. Led multiple c
 ## cv-exp-dbs | DBS Bank — Engineering Manager
 category: experience
 period: 2022-05..2023-03
-aliases: bank, banking, financial services, fintech, trading, treasury, market data, engineering manager
+aliases: bank, banking, financial services, trading, treasury, market data, engineering manager
 
-DBS Bank, Singapore — Engineering Manager. May 2022 - March 2023. Led end-to-end delivery of the Market Data Live Engine across multiple engineering teams and business stakeholders. Worked closely with Trading, Treasury and Infrastructure teams to manage delivery roadmap, risks, dependencies and production rollout. Facilitated governance meetings, executive updates and cross-functional planning to ensure successful programme delivery. Managed stakeholder expectations, project risks, issue resolution and release governance.
+DBS Bank, Singapore — Engineering Manager. May 2022 - March 2023. Led end-to-end delivery of the [real-time market data processing engine] across multiple engineering teams and business stakeholders. Worked closely with Trading, Treasury and Infrastructure teams to manage delivery roadmap, risks, dependencies and production rollout. Facilitated governance meetings, executive updates and cross-functional planning to ensure successful programme delivery. Managed stakeholder expectations, project risks, issue resolution and release governance.
 
 ## cv-exp-zillearn | ZilLearn Pte Ltd — Engineering Manager
 category: experience
 period: 2020-12..2022-05
-aliases: microservices, java, node, golang, go, aws, ecs, s3, sqs, sns, keycloak, sso, api gateway, azure, ci/cd, mvp, edtech, architecture, hands-on
+aliases: microservices, java, node, golang, go, aws, ecs, s3, sqs, sns, keycloak, sso, api gateway, azure, ci/cd, mvp, architecture
 
 ZilLearn Pte Ltd, Singapore — Engineering Manager. December 2020 - May 2022. Architected scalable microservices for the ZilLearn platform using Java, Node.js, and Golang. Integrated with AWS services (ECS, S3, MediaConvert, SNS, SQS) and Azure CI/CD. Implemented SSO with Keycloak, public/private API routing via AWS API Gateway. Led MVP-to-production transformation with microservice best practices.
 
@@ -77,42 +77,42 @@ category: experience
 period: 2019-10..2020-12
 aliases: healthcare, java, struts, mybatis, jenkins, ci/cd, mobile, deployment
 
-Fullerton Healthcare Group, Singapore — Senior Software Engineer. October 2019 - December 2020. Maintained backend systems using Java, Struts 2, MyBatis, and Jenkins CI/CD. Deployed across UAT and Production environments with minimal downtime. Led mobile app development for FHN3 and AON-Care, liaising with vendors and support teams.
+Fullerton Healthcare Group, Singapore — Senior Software Engineer. October 2019 - December 2020. Maintained backend systems using Java, Struts 2, MyBatis, and Jenkins CI/CD. Deployed across UAT and Production environments with minimal downtime. Led mobile app development for [two mobile applications], liaising with vendors and support teams.
 
 ## cv-exp-manulife | Manulife — Full Stack Engineer
 category: experience
 period: 2018-10..2019-10
-aliases: insurance, spring boot, spring, java, angular, ionic, sonarqube, mentoring, mentor, full stack
+aliases: spring boot, spring, java, angular, ionic, sonarqube, mentoring, mentor, full stack
 
 Manulife, Singapore — Full Stack Engineer. October 2018 - October 2019. Developed customer portal and internal tools using Spring Boot, Angular, and Ionic. Delivered scalable services, enforced quality via SonarQube, and mentored junior developers. Supported multiple product lines in collaboration with cross-functional teams.
 
 ## cv-exp-grabjobs | GrabJobs — Senior Software Engineer
 category: experience
 period: 2016-08..2018-10
-aliases: startup, golang, go, php, aws, ec2, s3, mobile, ios, android, backend, team lead
+aliases: golang, go, php, aws, ec2, s3, mobile, ios, android, backend
 
 GrabJobs, Singapore — Senior Software Engineer. August 2016 - October 2018. Built and maintained backend APIs in Golang and batch processes in PHP. Led mobile/backend teams and managed infrastructure on AWS (EC2, S3). Delivered GrabJobs apps on iOS/Android and optimized backend performance.
 
 ## cv-exp-sixcapital | Six Capital — Senior Software Engineer
 category: experience
 period: 2015-03..2016-08
-aliases: java, j2ee, php, aws, training, batch, startup
+aliases: java, j2ee, php, aws, training, batch
 
-Six Capital, Singapore — Senior Software Engineer. March 2015 - August 2016. Developed PlayTagg using Java/J2EE, PHP, and managed cloud infrastructure on AWS. Automated batch jobs and participated in Amazon-led AWS hands-on training in Singapore.
+Six Capital, Singapore — Senior Software Engineer. March 2015 - August 2016. Developed [a product, name generalised] using Java/J2EE, PHP, and managed cloud infrastructure on AWS. Automated batch jobs and participated in Amazon-led AWS hands-on training in Singapore.
 
 ## cv-exp-phillip | Phillip Securities — Analyst Programmer
 category: experience
 period: 2013-08..2015-02
-aliases: securities, brokerage, financial services, mobile, java, rest, spring, objective-c, ios
+aliases: securities, financial services, mobile, java, rest, spring, objective-c, ios
 
-Phillip Securities, Singapore — Analyst Programmer. August 2013 - February 2015. Developed and maintained POEMS mobile apps with Java REST, Spring, and Objective-C. Enhanced ePFR tools and supported iOS compatibility upgrades (e.g., iOS 8).
+Phillip Securities, Singapore — Analyst Programmer. August 2013 - February 2015. Developed and maintained POEMS mobile apps with Java REST, Spring, and Objective-C. Enhanced [tools, name generalised] and supported iOS compatibility upgrades (e.g., iOS 8).
 
 ## cv-exp-ibm | IBM GDC Vietnam — Application Developer
 category: experience
 period: 2011-07..2011-12
-aliases: ibm, logistics, as/400, as400, rpg, adelia, legacy, vietnam
+aliases: ibm, logistics, as/400, as400, rpg, adelia, vietnam
 
-IBM GDC, Vietnam — Application Developer. July 2011 - December 2011. Maintained logistics systems for GEODIS France using Adelia, RPG, and AS/400. Delivered enhancements and fixes in coordination with French clients.
+IBM GDC, Vietnam — Application Developer. July 2011 - December 2011. Maintained logistics systems for [a global logistics client] using Adelia, RPG, and AS/400. Delivered enhancements and fixes in coordination with French clients.
 
 ## cv-exp-capgemini | Capgemini Vietnam — Software Engineer
 category: experience
@@ -121,7 +121,7 @@ aliases: first job, start career, insurance, banking, mainframe, cobol, jcl, jav
 ambiguity_group: overlap-2009-study-vs-capgemini
 ambiguity_note: Unresolved temporal ambiguity, not a confirmed conflict. The Capgemini role is dated from July 2009 and the Bachelor degree until September 2009, so the ranges overlap by about two months. The CV does not explain the overlap.
 
-Capgemini, Vietnam — Software Engineer. July 2009 - July 2011. Worked on insurance and banking systems using Java, COBOL, and JCL. Supported European clients (e.g., AXA Insurance) and developed mainframe solutions.
+Capgemini, Vietnam — Software Engineer. July 2009 - July 2011. Worked on insurance and banking systems using Java, COBOL, and JCL. Supported European clients (e.g., [an insurance industry client]) and developed mainframe solutions.
 
 ## cv-skills-engagement | Engagement management skills (self-listed)
 category: skills

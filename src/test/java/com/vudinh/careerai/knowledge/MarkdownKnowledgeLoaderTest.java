@@ -19,19 +19,27 @@ class MarkdownKnowledgeLoaderTest {
         assertThat(dbs.title()).isEqualTo("DBS Bank — Engineering Manager");
         assertThat(dbs.category()).isEqualTo("experience");
         assertThat(dbs.period()).isEqualTo("2022-05..2023-03");
-        assertThat(dbs.content()).contains("Market Data Live Engine");
+        assertThat(dbs.content()).contains("[real-time market data processing engine]");
         assertThat(dbs.source().sourceId()).isEqualTo("cv-2026-06");
         assertThat(dbs.source().provenance()).isEqualTo("real");
         assertThat(dbs.synthetic()).isFalse();
     }
 
     @Test
-    void contactDetailsAreRedacted() {
+    void contactDetailsAndGeneralisedNamesAreRedacted() {
         KnowledgeBase kb = loader.load(Path.of("knowledge"));
-        assertThat(kb.records()).allSatisfy(r -> assertThat(r.content())
+        assertThat(kb.records()).allSatisfy(r -> assertThat(r.content() + " " + r.title() + " " + r.aliases())
                 .doesNotContain("@gmail.com")
                 .doesNotContain("9436")
-                .doesNotContain("Choa Chu Kang"));
+                .doesNotContain("Choa Chu Kang")
+                .doesNotContain("AiR RMC")
+                .doesNotContain("AXA")
+                .doesNotContain("GEODIS")
+                .doesNotContain("Market Data Live Engine")
+                .doesNotContain("FHN3")
+                .doesNotContain("AON-Care")
+                .doesNotContain("ePFR")
+                .doesNotContain("PlayTagg"));
     }
 
     @Test

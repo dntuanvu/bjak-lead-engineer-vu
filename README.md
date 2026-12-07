@@ -208,6 +208,6 @@ Vu's architecture review was prepared with ChatGPT's assistance.
 |---|---|
 | 15:21–15:54 | Plan, knowledge layer, reviews, eval dataset (includes Vu's review time between messages) |
 | 15:54–~17:24 | **Pause.** No development activity. Vu's review or away time; the split isn't known. |
-| ~17:24–17:40 | Label refinement, Phase 3 pipeline, eval runner, UI, README |
+| ~17:24–17:35 | Label refinement, Phase 3 pipeline, eval runner, UI, README |
 
-Active development so far is **about 50 minutes**, counted from commit and file timestamps. **The 120-minute box has not been exceeded.** How much of the pause was Vu's review is unknown, so the total working time is uncertain.
+Active development so far is **about 44 minutes** (33 + ~11), counted from commit and file timestamps. **The 120-minute box has not been exceeded.** How much of the pause was Vu's review is unknown, so the total working time is uncertain.

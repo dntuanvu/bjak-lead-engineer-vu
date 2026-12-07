@@ -62,5 +62,5 @@ Vu's review message says it was prepared with ChatGPT's assistance and is subjec
 - 2026-12-07 15:28–15:31 SGT: Phase 0 and Phase 1 commits.
 - 2026-12-07 ~15:38 SGT: architecture review (items 1–11) received.
 - 15:54–~17:24 SGT: **pause.** No commits or file changes (checked against commit and file timestamps). Vu's review or away time; the split is unknown.
-- ~17:24–17:40 SGT: Phase 3 and the docs.
+- ~17:24–17:35 SGT: Phase 3 and the docs.
 - Time accounting: the clock runs continuously from 15:21. The gaps between AI reports and Vu's replies are Vu's review time. That counts as work, but its exact length isn't measurable from here. No pause has been declared.

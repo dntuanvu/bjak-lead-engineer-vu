@@ -248,7 +248,7 @@ public class AnswerService {
     private AnswerResponse build(AnswerStatus status, boolean degraded, String summary, List<String> notices,
                                  List<EvidenceView> evidence, List<EvidenceView> related, List<EvidenceView> options,
                                  DiagBuilder d, long start) {
-        long latencyMs = (System.nanoTime() - start) / 1_000_000;
+        double latencyMs = Math.round((System.nanoTime() - start) / 1_000.0) / 1_000.0; // ms, microsecond resolution
         return new AnswerResponse(status, degraded, summary, List.copyOf(notices), evidence, related, options,
                 new AnswerResponse.Diagnostics(d.model, d.retrievedIds, List.copyOf(d.rawModelIds), d.rejectionReason,
                         d.providerFailure, d.inputTokens, d.outputTokens, latencyMs));

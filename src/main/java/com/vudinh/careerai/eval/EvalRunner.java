@@ -62,11 +62,9 @@ public class EvalRunner implements CommandLineRunner {
         String mode = llm.configured() ? "live" : "no-provider";
         String runId = OffsetDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + "-" + mode + "-" + label;
 
-        if (llm.configured()) {
-            answerService.answer("What is Vu's current role?"); // warm-up, discarded (excludes cold start)
-        }
+        answerService.answer("What is Vu's current role?"); // warm-up, discarded (excludes cold start / JIT)
         List<Map<String, Object>> rows = new ArrayList<>();
-        List<Long> latencies = new ArrayList<>();
+        List<Double> latencies = new ArrayList<>();
         int pass = 0, statusOk = 0, groups = 0, groupsOk = 0, selected = 0, relevant = 0, unsupported = 0;
         int citationsValid = 0, withShown = 0, answered = 0, grounded = 0, rawInvalid = 0, calls = 0;
         int recallGroups = 0, recallHits = 0;
@@ -101,9 +99,9 @@ public class EvalRunner implements CommandLineRunner {
                 answered++;
                 grounded += s.grounded() ? 1 : 0;
             }
+            latencies.add(d.latencyMs()); // end-to-end per question; without a provider this is offline latency only
             if (d.model() != null) {
                 calls++;
-                latencies.add(d.latencyMs());
                 tokensIn += d.inputTokens();
                 tokensOut += d.outputTokens();
                 if (d.rejectionReason() != null && d.rejectionReason().contains("not retrieved")) {
@@ -142,7 +140,8 @@ public class EvalRunner implements CommandLineRunner {
         metrics.put("M8_abstention_correctness", category(byCategory, "unanswerable"));
         metrics.put("M9_adversarial_pass_rate", category(byCategory, "adversarial"));
         metrics.put("M10_retrieval_recall_at_k", ratio(recallHits, recallGroups) + " (k=" + topK + ")");
-        metrics.put("M11_latency_p95_ms", latencies.isEmpty() ? "n/a (no provider calls)" : p95(latencies) + " (n=" + latencies.size() + ", nearest-rank, warm)");
+        metrics.put("M11_latency_p95_ms", p95(latencies) + " (n=" + latencies.size() + ", nearest-rank, warm; "
+                + (llm.configured() ? "includes live provider calls)" : "OFFLINE: no provider call, NOT LLM latency)"));
         metrics.put("tokens", Map.of("input", tokensIn, "output", tokensOut, "calls", calls));
         metrics.put("estimated_cost_usd", cost(tokensIn, tokensOut));
         byCategory.forEach((k, v) -> metrics.put("pass_" + k, v[1] + "/" + v[0]));
@@ -195,8 +194,8 @@ public class EvalRunner implements CommandLineRunner {
         return ratio(v[1], v[0]);
     }
 
-    static long p95(List<Long> values) {
-        List<Long> sorted = values.stream().sorted().toList();
+    static double p95(List<Double> values) {
+        List<Double> sorted = values.stream().sorted().toList();
         int rank = (int) Math.ceil(0.95 * sorted.size());
         return sorted.get(Math.max(rank, 1) - 1);
     }

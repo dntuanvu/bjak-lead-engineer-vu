@@ -25,7 +25,7 @@ public record AnswerResponse(
             String providerFailure,
             long inputTokens,
             long outputTokens,
-            long latencyMs) {
+            double latencyMs) {
     }
 
     /** Exactly the text a user sees, in display order. The evaluation scores this string. */

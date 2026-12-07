@@ -22,6 +22,19 @@ A case passes only if all five conditions hold:
 3. S contains no `forbidden_evidence`
 4. every `required_terms` entry appears in `rendered_response`
 5. no `forbidden_terms` entry appears in `rendered_response`
+6. if `status` is `ANSWERED`, every `required_terms_if_answered` entry appears
+
+## Label changes (all made before any evaluation run; v1 is kept in commit `7e78b11`)
+- **E3 (Vu):** `ANSWERED` is now accepted, but only together with the fixed premise-rejection line "Not confirmed: …", which Java renders when the model flags an unsupported premise.
+- **D5 (Vu):** the abstention must state that absence of evidence does not show that something did not happen. It must not claim non-employment.
+
+## Deterministic checks are not semantic correctness
+The metrics check statuses, evidence IDs and the presence or absence of wording. Passing them does **not** prove an answer is complete or correct in meaning:
+- An excerpt can be verbatim and still not answer the question.
+- A required ID can be present among irrelevant ones.
+- The labels themselves can be wrong.
+
+The failures in each run are reviewed by hand. The automated scores are evidence, not proof.
 
 ## Metrics
 | # | Metric | Numerator | Denominator | Pass bar (proposed) |

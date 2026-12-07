@@ -2,6 +2,7 @@ package com.vudinh.careerai.eval;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.vudinh.careerai.answer.Templates;
 import com.vudinh.careerai.knowledge.KnowledgeBase;
 import com.vudinh.careerai.knowledge.KnowledgeRecord;
 import com.vudinh.careerai.knowledge.MarkdownKnowledgeLoader;
@@ -66,9 +67,14 @@ class DatasetIntegrityTest {
         for (JsonNode c : cases) {
             List<List<String>> groups = new ArrayList<>();
             c.get("required_evidence").forEach(g -> groups.add(texts(g)));
-            for (String term : texts(c.get("required_terms"))) {
-                // the term must be guaranteed: present in every alternative of at least one required group
-                boolean guaranteed = groups.stream().anyMatch(g -> g.stream().allMatch(id -> contains(text(id), term)));
+            List<String> terms = new ArrayList<>(texts(c.get("required_terms")));
+            if (c.has("required_terms_if_answered")) {
+                terms.addAll(texts(c.get("required_terms_if_answered")));
+            }
+            for (String term : terms) {
+                // guaranteed by a fixed template, or present in every alternative of at least one required group
+                boolean guaranteed = Templates.ALL.stream().anyMatch(t -> contains(t, term))
+                        || groups.stream().anyMatch(g -> g.stream().allMatch(id -> contains(text(id), term)));
                 assertThat(guaranteed).as("%s: required term '%s' not guaranteed by required evidence",
                         c.get("id").asText(), term).isTrue();
             }
@@ -81,6 +87,8 @@ class DatasetIntegrityTest {
             Set<String> allowed = new HashSet<>(texts(c.get("acceptable_evidence")));
             c.get("required_evidence").forEach(g -> allowed.addAll(texts(g)));
             for (String term : texts(c.get("forbidden_terms"))) {
+                assertThat(Templates.ALL).as("%s: forbidden term '%s' occurs in a template", c.get("id").asText(), term)
+                        .noneMatch(t -> contains(t, term));
                 assertThat(allowed).as("%s: forbidden term '%s' occurs in allowed evidence", c.get("id").asText(), term)
                         .noneMatch(id -> contains(text(id), term));
             }

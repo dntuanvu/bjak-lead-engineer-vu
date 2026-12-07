@@ -7,7 +7,8 @@ This log records only human decisions that were actually given. Anything not yet
 | Phase | Task | AI contribution | Human contribution / review | Changes after human feedback | Verification | Commit |
 |---|---|---|---|---|---|---|
 | 0 | Assessment analysis and plan | Read the brief, inspected the environment, drafted the traceability matrix, architecture, alternatives, timebox, risks and commit sequence | Replied "start phase 1". Then asked for Phase 0 only, with no application code. Then approved the architecture direction as DRI (Decision 2, below). | None to the design | — | see `git log` |
-| 1 | Knowledge layer (draft) | Copied the newest CV (by filename) into `knowledge/cv.md` word for word, removed contact details, wrote aliases, identified conflict and stale candidates, drafted a synthetic working-style placeholder, wrote the loader, BM25 and tests | Decided to **keep** the early draft rather than regenerate it (Decision 1, below). Content review of sources, redactions and the conflict is **pending**. | Review fixes, see below | Compile and unit tests (see the Phase 1 report) | — |
+| 1 | Knowledge layer (draft) | Copied the newest CV (by filename) into `knowledge/cv.md` word for word, removed contact details, wrote aliases, identified conflict and stale candidates, drafted a synthetic working-style placeholder, wrote the loader, BM25 and tests | Decided to **keep** the early draft rather than regenerate it (Decision 1, below). Content review of sources, redactions and the conflict is **pending**. | Review fixes, see below | Compile and unit tests (see the Phase 1 report) | 1d21da9, 6bdbc4a |
+| 1 | Review response | Ambiguity metadata, tokenizer regression tests, JDK policy, older-CV comparison, redaction flags, ADRs | Architecture review by Vu (prepared with assistance from ChatGPT) | All items listed in the architecture-review section below | 22 tests on JDK 21 and 25 | see `git log` |
 
 ## Process deviations, recorded as they happened
 - **Phase 1 code was generated before formal approval.** The AI took "start phase 1" as approval and wrote the knowledge files, loader, BM25 and tests. A later message from Vu asked for Phase 0 only and no application code. The AI stopped and reported the files on disk instead of deleting them.
@@ -15,10 +16,26 @@ This log records only human decisions that were actually given. Anything not yet
 - **Decision 1 (Vu, as DRI):** keep the uncommitted Phase 1 files, commit Phase 0 first using explicit staging, then review, compile, test, fix and commit Phase 1 in logical increments. Do not reconstruct history.
 - **Decision 2 (Vu, as DRI):** approved Java 21, Spring Boot, Maven, modular monolith, in-memory BM25, local Markdown sources, direct REST LLM integration, deterministic evaluation, static HTML/JS UI and JUnit. Rationale given by Vu: Java and Spring Boot are his main professional stack, so he can review the code, own it and make live changes during the review. He also asked that the architecture stay proportionate to the 120-minute timebox and that the Spring Boot version be verified and pinned.
 
-## Review fixes to the AI-drafted Phase 1 code
-- `Tokenizer`: one-character tokens were indexed, so "master's" produced the token "s", which matched every possessive in the corpus. Tokens shorter than 2 characters are now dropped.
-- `knowledge/project-careerai.md`: the draft claimed Vu had already approved the knowledge sources, evaluation labels and final submission. Those approvals hadn't happened, so this was an unsupported claim inside the knowledge base itself. It was reworded to state only current facts.
+## Phase 1 implementation-review findings
+These are findings from reviewing AI-generated code and knowledge content. They are **not** failures of the assistant observed in evaluation, and they don't count towards the brief's "two analysed failures".
+
+1. **Tokenizer bug (found by the AI in self-review).** "master's" produced the token "s", which matched every possessive in the corpus. The first fix dropped all one-character tokens. **Vu's architecture review** (prepared with assistance from ChatGPT; see below) pointed out that this also drops legitimate names such as C and R. Final fix: only the fragments "s" and "t" are stop words. Regression tests cover C, R and possessives, and the C/C++/C# collapse is documented as a known limitation.
+2. **Invented claim in AI-written knowledge content (found by the AI in self-review).** `knowledge/project-careerai.md` said Vu had approved the sources, evaluation labels and final submission before any of that happened. It was reworded to state only current facts. This is an example of why generated knowledge content needs verification.
+
+## Architecture review of 2026-12-07 (Vu, prepared with assistance from ChatGPT)
+Vu's review message says it was prepared with ChatGPT's assistance and is subject to his approval as technical DRI. Items, and what the AI (Claude Code) changed:
+- **Grounding design rejected.** LLM-written sentences checked lexically were replaced by evidence selection plus verbatim rendering (ADR-2).
+- **2009 overlap.** Reclassified from conflict to unresolved temporal ambiguity. A new `ambiguity_group` metadata key was added.
+- **Redaction policy.** AiR RMC, AXA and GEODIS are flagged for review. The AI also flagged other internal or product names (see `docs/knowledge.md`).
+- **Working-style statements.** Vu supplied five statements. They are **not yet ingested**: they will be classified as candidate-provided, AI-assisted (review wording) and human-approved only after Vu confirms them.
+- **LLM provider.** Anthropic, Haiku-class, model ID configurable. The AI checked the ID against the bundled Claude API reference (cached 2026-10-06): `claude-haiku-5-5`, $0.10 / $0.50 per million input/output tokens for prompts up to 100K tokens. This still needs a live check via `GET /v1/models` once a key is available. Constraint found: Haiku 5.5 rejects non-default `temperature`.
+- **JDK policy.** Changed from exactly 21 to 21 or newer with `--release 21` (ADR-4). Tests ran on JDK 21 and 25.
+- **Aliases.** To be frozen on Vu's approval, before the eval dataset is written.
+- **Older CV.** Vu allowed a comparison without merging. The 22 Apr 2026 version was compared; the drift is documented and nothing was ingested.
 
 ## Timeline
 - 2026-12-07 15:21 SGT: "start phase 1" received, clock started (reading and setup excluded, per the brief).
 - 2026-12-07 ~15:27 SGT: Decisions 1 and 2 received.
+- 2026-12-07 15:28–15:31 SGT: Phase 0 and Phase 1 commits.
+- 2026-12-07 ~15:38 SGT: architecture review (items 1–11) received.
+- Time accounting: the clock runs continuously from 15:21. The gaps between AI reports and Vu's replies are Vu's review time. That counts as work, but its exact length isn't measurable from here. No pause has been declared.

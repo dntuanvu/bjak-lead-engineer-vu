@@ -1,5 +1,7 @@
 # Phase 0 — Plan (approved)
 
+> **Superseded in part (2026-12-07):** Vu rejected steps 3–4 below (LLM-written sentences checked lexically). The current design is ADR-2 in `docs/decisions.md`: the LLM selects evidence and Java renders verbatim excerpts. This file is kept unchanged below as the original plan.
+
 Approved by Vu Dinh on 2026-12-07 ("start phase 1"). Drafted by Claude Code (AI); see `docs/ai-usage.md`.
 
 ## Approach

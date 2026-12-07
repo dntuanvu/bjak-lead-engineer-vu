@@ -34,6 +34,11 @@ public final class KnowledgeBase {
         return byId.values().stream().filter(r -> group.equals(r.conflictGroup())).toList();
     }
 
+    /** All records sharing an ambiguity group, so both date ranges are always shown together. */
+    public List<KnowledgeRecord> ambiguityGroup(String group) {
+        return byId.values().stream().filter(r -> group.equals(r.ambiguityGroup())).toList();
+    }
+
     public int size() {
         return byId.size();
     }

@@ -33,8 +33,8 @@ National University of Singapore, Singapore — Master Degree. January 2012 - Ma
 category: education
 period: 2005-09..2009-09
 aliases: education, degree, bachelor, undergraduate, university, qualification, graduate, graduation, study, vietnam
-conflict_group: overlap-2009-study-vs-capgemini
-conflict_note: The CV dates the Bachelor degree September 2005 - September 2009, and the Capgemini role from July 2009. The two date ranges overlap by about two months; the CV does not say whether the role started before graduation.
+ambiguity_group: overlap-2009-study-vs-capgemini
+ambiguity_note: Unresolved temporal ambiguity, not a confirmed conflict. The Bachelor degree is dated September 2005 - September 2009 and the Capgemini role from July 2009, so the ranges overlap by about two months. The CV does not explain the overlap.
 
 University of Science, Ho Chi Minh City — Bachelor Degree. September 2005 - September 2009. Bachelor of Science with major in Information System.
 
@@ -118,8 +118,8 @@ IBM GDC, Vietnam — Application Developer. July 2011 - December 2011. Maintaine
 category: experience
 period: 2009-07..2011-07
 aliases: first job, start career, insurance, banking, mainframe, cobol, jcl, java, vietnam
-conflict_group: overlap-2009-study-vs-capgemini
-conflict_note: The CV dates the Capgemini role from July 2009, while the Bachelor degree is dated until September 2009. The CV does not say whether the role started before graduation.
+ambiguity_group: overlap-2009-study-vs-capgemini
+ambiguity_note: Unresolved temporal ambiguity, not a confirmed conflict. The Capgemini role is dated from July 2009 and the Bachelor degree until September 2009, so the ranges overlap by about two months. The CV does not explain the overlap.
 
 Capgemini, Vietnam — Software Engineer. July 2009 - July 2011. Worked on insurance and banking systems using Java, COBOL, and JCL. Supported European clients (e.g., AXA Insurance) and developed mainframe solutions.
 

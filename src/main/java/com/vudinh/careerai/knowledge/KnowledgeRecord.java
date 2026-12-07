@@ -5,6 +5,9 @@ import java.util.List;
 /**
  * One retrievable unit of evidence. The {@code id} is stable and is what answers cite.
  * {@code content} is rendered verbatim to users as the supporting excerpt.
+ *
+ * <p>{@code conflictGroup}: sources contradict each other (confirmed). {@code ambiguityGroup}: records
+ * that may need explaining together (e.g. overlapping dates) but are not known to contradict.
  */
 public record KnowledgeRecord(
         String id,
@@ -17,7 +20,9 @@ public record KnowledgeRecord(
         boolean stale,
         String staleNote,
         String conflictGroup,
-        String conflictNote) {
+        String conflictNote,
+        String ambiguityGroup,
+        String ambiguityNote) {
 
     public record Source(
             String sourceId,

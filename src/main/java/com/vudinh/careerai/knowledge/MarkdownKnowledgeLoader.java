@@ -36,7 +36,8 @@ public final class MarkdownKnowledgeLoader {
     private static final Set<String> SOURCE_KEYS =
             Set.of("source_id", "title", "source_file", "provenance", "synthetic", "last_updated", "redactions");
     private static final Set<String> RECORD_KEYS =
-            Set.of("category", "period", "aliases", "stale", "stale_note", "conflict_group", "conflict_note");
+            Set.of("category", "period", "aliases", "stale", "stale_note", "conflict_group", "conflict_note",
+                    "ambiguity_group", "ambiguity_note");
     private static final Set<String> PROVENANCE = Set.of("real", "synthetic");
 
     public KnowledgeBase load(Path dir) {
@@ -119,12 +120,17 @@ public final class MarkdownKnowledgeLoader {
         if (conflictGroup != null && meta.get("conflict_note") == null) {
             throw error(fileName, "record " + id + " has conflict_group without conflict_note");
         }
+        String ambiguityGroup = meta.get("ambiguity_group");
+        if (ambiguityGroup != null && meta.get("ambiguity_note") == null) {
+            throw error(fileName, "record " + id + " has ambiguity_group without ambiguity_note");
+        }
         List<String> aliases = meta.containsKey("aliases")
                 ? Arrays.stream(meta.get("aliases").split(",")).map(String::strip).filter(s -> !s.isEmpty()).toList()
                 : List.of();
         return new KnowledgeRecord(id, title, require(fileName + "#" + id, meta, "category"), content,
                 meta.get("period"), aliases, source, Boolean.parseBoolean(meta.get("stale")),
-                meta.get("stale_note"), conflictGroup, meta.get("conflict_note"));
+                meta.get("stale_note"), conflictGroup, meta.get("conflict_note"),
+                ambiguityGroup, meta.get("ambiguity_note"));
     }
 
     private static Map<String, String> keyValues(String where, List<String> lines, Set<String> allowed) {

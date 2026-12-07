@@ -35,11 +35,12 @@ class MarkdownKnowledgeLoaderTest {
     }
 
     @Test
-    void realConflictGroupHasBothSidesAndAStaleRecordIsFlagged() {
+    void dateOverlapIsAnAmbiguityNotAConflictAndStaleRecordIsFlagged() {
         KnowledgeBase kb = loader.load(Path.of("knowledge"));
-        assertThat(kb.conflictGroup("overlap-2009-study-vs-capgemini"))
+        assertThat(kb.ambiguityGroup("overlap-2009-study-vs-capgemini"))
                 .extracting(KnowledgeRecord::id)
                 .containsExactlyInAnyOrder("cv-edu-hcmus", "cv-exp-capgemini");
+        assertThat(kb.records()).noneMatch(KnowledgeRecord::inConflictGroup);
         assertThat(kb.find("cv-career-objective").orElseThrow().stale()).isTrue();
     }
 
@@ -123,5 +124,7 @@ class MarkdownKnowledgeLoaderTest {
                 text
                 """;
         assertThatThrownBy(() -> loader.parse("f.md", file)).hasMessageContaining("conflict_group without conflict_note");
+        assertThatThrownBy(() -> loader.parse("f.md", file.replace("conflict_group", "ambiguity_group")))
+                .hasMessageContaining("ambiguity_group without ambiguity_note");
     }
 }

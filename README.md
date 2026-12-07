@@ -238,8 +238,8 @@ Vu's architecture review was prepared with ChatGPT's assistance.
 | 15:21–15:54 | Plan, knowledge layer, reviews, eval dataset (includes Vu's review time between messages) |
 | 15:54–~17:24 | **Pause.** No development activity. Vu's review or away time; the split isn't known. |
 | ~17:24–17:41 | Label refinement, Phase 3 pipeline, eval runner, UI, README, limitations, sanitisation dry run |
-| ~17:42–17:55 | Offline evaluation (oracle check, offline latency), final documentation |
+| ~17:42–17:48 | Offline evaluation (oracle check, offline latency), final documentation |
 
-Active development is **about 64 minutes** (33 + ~31), counted from commit and file timestamps, with gaps of a few minutes while waiting for Vu's messages. **The 120-minute box was not exceeded.**
+Active development is **about 57 minutes** (33 + ~24), counted from commit and file timestamps, with gaps of a few minutes while waiting for Vu's messages. **The 120-minute box was not exceeded.**
 
 The total working time is uncertain. How much of the 90-minute pause was Vu's review isn't known, and neither is any time Vu spent outside this session, such as reading the brief or reviewing the CV. Reading the brief and setting up the environment are excluded, as the brief allows.

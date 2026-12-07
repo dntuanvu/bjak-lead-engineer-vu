@@ -11,7 +11,7 @@ Only the Markdown files in `knowledge/`. Nothing is fetched at runtime and nothi
 
 ## Collection, cleaning, structuring
 1. **Collect.** The CV PDF was read once, offline, by the AI assistant. There's no runtime PDF parsing, so no PDFBox dependency and no layout-dependent parsing bugs.
-2. **Clean.** CV wording is kept **verbatim**. Status: provisional authoritative source (Vu, 2026-12-07). The content is **not yet approved**. Only layout was removed (bullets, headings). No sentence was paraphrased or strengthened. Contact details were removed (see below).
+2. **Clean.** CV wording is kept **verbatim**, except for the redactions below. Status: **approved by Vu as the authoritative source on 2026-12-07, subject to those redactions.** Only layout was removed (bullets, headings). No sentence was paraphrased or strengthened. Contact details were removed (see below).
 3. **Structure.** One `##` section per record, using the CV's natural units: summary, career narrative, each degree, the leadership summary, each role, and the skills list. A role's dates, title and bullets stay together in one record, so a citation always points at a complete, self-consistent unit.
 4. **Metadata.**
 
@@ -45,22 +45,28 @@ Policy (Vu, 2026-12-07):
 - Generalise internal project names, confidential client engagements and sensitive business or production details unless they are approved for external disclosure.
 - Items whose status is unknown are flagged for review, not assumed confidential or public.
 
-| Item | Status | Treatment so far |
+Decisions by Vu, 2026-12-07. Generalised text appears in `[square brackets]` in `knowledge/cv.md`, so a reader can tell it isn't the CV wording. A test asserts the original names are absent from content, titles and aliases.
+
+| Original | Treatment | Replacement / reason |
 |---|---|---|
-| Home address, phone number, e-mail | Removed | A test asserts they're absent |
-| Employer names and job titles | Kept | Policy |
-| `AiR RMC` (Pan-United platform) | **Flagged for review** | Kept verbatim until decided |
-| `AXA Insurance` (Capgemini client) | **Flagged for review** | Kept verbatim until decided |
-| `GEODIS France` (IBM GDC client) | **Flagged for review** | Kept verbatim until decided |
-| `Market Data Live Engine` (DBS), `FHN3`, `AON-Care` (Fullerton), `PlayTagg` (Six Capital), `POEMS`, `ePFR` (Phillip) | **Flagged for review**: internal or product names flagged by AI | Kept verbatim until decided |
-| Working-style notes | Synthetic placeholder | To be replaced by Vu's own statements once he confirms them |
+| Home address, phone, e-mail | Removed | Personal identifiers |
+| Employer names, job titles | Kept | Public |
+| AiR RMC | Generalised (Vu) | `[ready-mix concrete enterprise platform]` |
+| AXA Insurance | Generalised (Vu) | `[an insurance industry client]` |
+| GEODIS France | Generalised (Vu) | `[a global logistics client]` |
+| Market Data Live Engine | Generalised (Vu) | `[real-time market data processing engine]`. Note: "real-time" is Vu's wording; the approved CV doesn't say it (the 22 Apr CV says "consuming real-time market data"). |
+| FHN3, AON-Care | Generalised (Vu: "based on documented functionality") | `[two mobile applications]`. The CV documents only that they were mobile apps. |
+| ePFR | Generalised (same rule) | `[tools, name generalised]`. The CV documents nothing beyond "tools". |
+| PlayTagg | Generalised. Vu's rule: keep only if publicly disclosed. | A web search found Six Capital's publicly marketed "Tagg" game but nothing confirming the name "PlayTagg". With that uncertainty, it's generalised to `[a product, name generalised]`. No detail from the web was added. |
+| POEMS | Kept (Vu's rule satisfied) | A public Phillip Securities trading-app brand with App Store listings. "POEMS mobile apps" exposes nothing confidential. |
+| Working-style notes | Synthetic placeholder | Awaiting confirmation of Vu's 5 statements (his message was cut off) |
 
 ## Conflicts, gaps and stale facts
 1. **2009 date overlap: unresolved temporal ambiguity, not a conflict.**
    - The Bachelor degree is dated *Sep 2005 – Sep 2009* (`cv-edu-hcmus`). Capgemini is dated *from Jul 2009* (`cv-exp-capgemini`).
    - Study and work can legitimately overlap, so both records carry `ambiguity_group` (not `conflict_group`). Both original ranges are kept, and no explanation is invented.
    - Planned behaviour: when either record is selected, both are rendered with the ambiguity note. The status stays `ANSWERED` (the dates themselves are certain). A question that depends on the order of events ("did he graduate before starting work?") gets `INSUFFICIENT_EVIDENCE` with both records shown.
-2. **Stale narrative (proposed main example, pending Vu's confirmation).** `cv-career-objective` is written as a forward-looking goal ("in order to be a Solution Architect") and stops at the startup period. It is flagged `stale: true` (see the treatment below).
+2. **Stale narrative (main example; treatment approved by Vu 2026-12-07).** `cv-career-objective` is written as a forward-looking goal ("in order to be a Solution Architect") and stops at the startup period. It is flagged `stale: true` (see the treatment below).
 3. **Version drift between CV versions, not ingested.** The 22 Apr 2026 CV was compared with the 29 Jun 2026 CV, with Vu's permission. Nothing from the older version was merged. Differences found:
    - Summary: "over 10 years" vs "15+ years".
    - SISTIC: the older version claims systems that "handle over 1M concurrent requests" with Redis, Queue-it and Cloudflare WAF. **The approved version does not contain this number.**
@@ -69,8 +75,14 @@ Policy (Vu, 2026-12-07):
 
    The assistant must not state any of these from memory of an older CV. They are candidate eval cases for *unsupported numerical claims* and *missing evidence*.
 
-### Stale-record treatment (proposed)
+### Stale-record treatment (approved by Vu, 2026-12-07)
 The record is kept verbatim. Whenever it is rendered, a fixed limitation note is shown with it: "This passage is an older career-objective narrative; later dated roles supersede it." The LLM may not select it as the only evidence for questions about the *current* role.
 
-## Retrieval aliases: freeze
-The aliases were written by AI from the CV wording before any evaluation question existed. They are **frozen once Vu approves them**, and that freeze must happen **before** the eval dataset is written. After the freeze, any alias change needs a documented reason in `docs/ai-usage.md`, and the baseline evaluation results are kept, never overwritten.
+## Retrieval aliases: frozen
+The aliases were written by AI from the CV wording before any evaluation question existed. Vu approved freezing them on 2026-12-07, before the eval dataset.
+
+The freeze criterion is that an alias must be directly supported by the approved text. These were removed:
+- `edtech`, `team lead` (removed at Vu's request)
+- `fintech`, `brokerage`, `startup` (×2), `legacy`, `hands-on`, `insurance` (Manulife), `side project`: removed by the AI applying the same rule
+
+The frozen set is the commit tagged in `docs/ai-usage.md`. After the freeze, any alias change needs a documented reason, and the baseline evaluation results must be kept. Aliases must not be added to target known eval questions.

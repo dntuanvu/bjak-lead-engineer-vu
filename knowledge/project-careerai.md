@@ -10,7 +10,7 @@ last_updated: 2026-12-07
 ## proj-careerai-overview | CareerAI — evidence-grounded career assistant
 category: project
 period: 2026-12..present
-aliases: project, personal project, side project, recent project, ai project, llm, rag, retrieval, this assistant, careerai, generative ai, java, spring boot
+aliases: project, personal project, recent project, ai project, llm, rag, retrieval, this assistant, careerai, generative ai, java, spring boot
 
 CareerAI is a personal project built in December 2026 as the BJAK Engineering Manager / Lead Engineer practical assessment. It is a Java 21 and Spring Boot 3.5 application that answers questions about Vu Dinh's professional background using BM25 retrieval over Markdown knowledge files and a commercial LLM that selects evidence records; the application validates the selection and shows the approved source text verbatim.
 

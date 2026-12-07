@@ -33,6 +33,15 @@ Vu's review message says it was prepared with ChatGPT's assistance and is subjec
 - **Aliases.** To be frozen on Vu's approval, before the eval dataset is written.
 - **Older CV.** Vu allowed a comparison without merging. The 22 Apr 2026 version was compared; the drift is documented and nothing was ingested.
 
+## Phase 1 final decisions (Vu, 2026-12-07)
+- **CV approved** as the authoritative source, subject to redactions.
+- **Redactions decided by Vu:** AiR RMC, AXA, GEODIS, Market Data Live Engine, FHN3, AON-Care, ePFR. Keep PlayTagg and POEMS only if they are publicly disclosed.
+  - AI action: a web search confirmed POEMS is a public Phillip Securities app brand, so it is kept. PlayTagg could not be confirmed, so it is generalised.
+- **2009 overlap and stale-paragraph handling approved.**
+- **Aliases frozen.** `edtech` and `team lead` removed at Vu's request. The AI applied the same "directly supported" rule and also removed `fintech`, `brokerage`, `startup` ×2, `legacy`, `hands-on`, `insurance` (Manulife) and `side project`. This is an AI judgement and is listed for Vu's review.
+- **Working-style statements:** Vu's message was cut off at "I confirm". **Not yet ingested**; the synthetic placeholder remains.
+- **Open issue raised by the AI:** the original names still appear in earlier commits (`1d21da9`), in the redaction log and in the regression test. The decision on that is Vu's.
+
 ## Timeline
 - 2026-12-07 15:21 SGT: "start phase 1" received, clock started (reading and setup excluded, per the brief).
 - 2026-12-07 ~15:27 SGT: Decisions 1 and 2 received.

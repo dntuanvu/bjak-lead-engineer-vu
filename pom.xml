@@ -48,13 +48,15 @@
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <executions>
                     <execution>
-                        <id>enforce-java-21</id>
+                        <!-- Build JDK >= 21; bytecode and API are pinned to 21 via maven.compiler.release
+                             (set from java.version by the Boot parent). CI and the README reference JDK 21. -->
+                        <id>enforce-jdk-21-or-newer</id>
                         <goals><goal>enforce</goal></goals>
                         <configuration>
                             <rules>
                                 <requireJavaVersion>
-                                    <version>[21,22)</version>
-                                    <message>CareerAI targets Java 21 LTS. Set JAVA_HOME to a JDK 21.</message>
+                                    <version>[21,)</version>
+                                    <message>CareerAI needs JDK 21 or newer (reference build: JDK 21 LTS).</message>
                                 </requireJavaVersion>
                             </rules>
                         </configuration>
